@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>J277 Revision — Practice Questions (Auto-marked)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">J277</div>
+        <div>
+          <h1 class="brand__title">OCR GCSE Computer Science (J277)</h1>
+          <p class="brand__subtitle">Pick a topic, answer up to 5 random exam-style questions, then get instant feedback.</p>
+        </div>
+      </div>
+
+      <nav class="header__nav">
+        <button id="btnHelp" class="btn btn--ghost" type="button" aria-haspopup="dialog">How marking works</button>
+        <a class="btn btn--ghost" href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>1) Choose a section</h2>
+      <div class="grid">
+        <div>
+          <label class="label" for="sectionSelect">Topic</label>
+          <select id="sectionSelect" class="select"></select>
+          <p class="hint">Questions are taken from the PDFs you supplied (question paper + mark scheme in the same document).</p>
+        </div>
+
+        <div>
+          <label class="label" for="questionCount">How many questions?</label>
+          <div class="row">
+            <input id="questionCount" class="input" type="number" min="1" max="5" value="5" />
+            <button id="btnStart" class="btn" type="button">Start</button>
+          </div>
+          <p id="sectionMeta" class="hint"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="panel hidden" aria-live="polite">
+      <div class="row row--space">
+        <h2>2) Answer the questions</h2>
+        <div class="row">
+          <button id="btnNewSet" class="btn btn--ghost" type="button">New random set</button>
+          <button id="btnSubmit" class="btn" type="button">Submit for marking</button>
+        </div>
+      </div>
+
+      <div id="questionList" class="stack"></div>
+    </section>
+
+    <section id="results" class="panel hidden" aria-live="polite">
+      <div class="row row--space">
+        <h2>3) Results</h2>
+        <div class="row">
+          <button id="btnPrint" class="btn btn--ghost" type="button">Print</button>
+          <button id="btnReset" class="btn" type="button">Pick a new topic</button>
+        </div>
+      </div>
+
+      <div id="overall" class="overall"></div>
+      <div id="resultsList" class="stack"></div>
+    </section>
+
+    <footer class="footer">
+      <p>
+        <strong>Note:</strong> This is a static GitHub Pages site. Marking is keyword-based (not AI), so it’s best used for
+        quick practice and self-checking. Always compare with the indicative content and guidance.
+      </p>
+    </footer>
+  </main>
+
+  <dialog id="helpDialog" class="dialog">
+    <form method="dialog" class="dialog__card">
+      <h3>How the auto-marking works</h3>
+      <ul>
+        <li>Each question has an extracted mark scheme (indicative content + guidance).</li>
+        <li>Your answer is checked for key terms and ideas from the mark scheme.</li>
+        <li>For 1-mark questions, you usually need at least one key idea.</li>
+        <li>For higher-mark questions, you gain marks for including more key ideas.</li>
+      </ul>
+      <p class="hint">
+        It won’t understand full meaning like a teacher, but it’s good for spotting missing terminology and common gaps.
+      </p>
+      <div class="row row--right">
+        <button class="btn" value="close">Close</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
